@@ -7,7 +7,7 @@ Each sink was measured on a real project (OneClick Ads, 2026-10-19/20). Numbers 
 | Sink | Evidence it was | Fix |
 | --- | --- | --- |
 | Rules with no `paths` that govern editing, not deciding | 18 always-loaded rules, 73 KB; about half was editing guidance, procedure or history | Scope by `paths` (generous globs), or demote the procedure and history to a linked file that loads on demand |
-| Incident narrative, measurements and decision history inside a rule | "Decided on", issue numbers and measured tables were 10–14% of package `CLAUDE.md` files | Delete it: the Flow graph holds the record. [`instruction-hygiene`](../../instruction-hygiene/SKILL.md) does both passes |
+| Incident narrative, measurements and decision history inside a rule | "Decided on", issue numbers and measured tables were 10–14% of package `CLAUDE.md` files | Delete it: the tracker holds the record. [`instruction-hygiene`](../../instruction-hygiene/SKILL.md) does both passes |
 | Busy packages stacking scoped rules | Reading any file in the app package loaded 16 rules + `CLAUDE.md`, 81 KB | Demote content inside the big rules; do not tighten their globs |
 | The same rule in two places | A notifications rule in the root `CLAUDE.md` and the package's own | One owner; the other links |
 | Long skill descriptions | Descriptions load every session; 13 skills = 8 KB, the longest 950 B | Trigger phrases and scope only, ~400 B; the body holds the rest |
@@ -24,10 +24,10 @@ Each sink was measured on a real project (OneClick Ads, 2026-10-19/20). Numbers 
 | Top-tier model on read-only work | Opus routines $4–5 per run; a same-size Sonnet routine $0.87 | Mid-tier for reads, triage, digests, verification; top tier where code is written |
 | Children inherit the parent's model | A one-query verification child on Opus, $2.45 | Pass `model` per child by the kind of task |
 | PR and check-in wakes on big sessions | 300–380k re-read per "nothing to do" wake, several per PR | Finish and archive after merge; poll from a small fresh session |
-| Bulk tool-schema loading | `ToolSearch "+Flow"`, 30 results: a 41k-token cache write | `select:` the tools the procedure names |
+| Bulk tool-schema loading | `ToolSearch "+<server>"`, 30 results: a 41k-token cache write | `select:` the tools the procedure names |
 | Large list payloads kept to the end | Error-tracking list at limit 100 (19k chars), task lists and task bodies up to 20k; one run grew 84k → 292k | Small pages; summaries before full reads; subagents for wide reads |
 | Scoped rules attaching mid-run | Reading 9k of source in one package triggered a 32k-token write | Section 1 fixes; read only the files the task needs |
-| A routine cloning repos it never reads | A routine configured with three repos for a Flow-only procedure | Configure only the repos the procedure touches |
+| A routine cloning repos it never reads | A routine configured with three repos for a tracker-only procedure | Configure only the repos the procedure touches |
 
 ## 3. Tool surfaces the project owns
 

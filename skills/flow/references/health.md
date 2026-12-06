@@ -26,4 +26,4 @@
 6. Deliver the report where the Health's row in `Routines` says. Only a row that names no destination makes it the run's final message, which the runtime delivers to the routine's owner. A delivery that fails or is refused closes the run `failed`, with the reason in its final message beside the report.
 7. The `Runtime`'s acts on every run, then close the run.
 
-What the agents spend is the Audit's ([`token-audit`](../../token-audit/SKILL.md) `--routine`), at the end of the week. Never move a task, change a wait, or write anything but the run and the `decision` tasks of steps 4 and 5.
+What the agents spend is the Audit's ([audit](audit.md), `--audit`), at the end of the week. Never move a task, change a wait, or write anything but the run and the `decision` tasks of steps 4 and 5.

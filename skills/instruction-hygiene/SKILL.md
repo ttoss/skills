@@ -6,13 +6,13 @@ argument-hint: "[repo path] [--pass history|condense|both] [--scope loaded|all]"
 
 # Instruction hygiene
 
-Instruction files grow the way code does not: every decision leaves a "decided on", every incident a paragraph, every rule a justification. Each session re-reads all of it. In a Flow project the record of a decision lives in the graph (GTF), so the file needs only the result: what to do, what not to do. This skill applies that in two passes and opens one PR per pass per repo. It changes nothing without the user's word; `token-audit` measures and proposes, this skill applies.
+Instruction files grow the way code does not: every decision leaves a "decided on", every incident a paragraph, every rule a justification. Each session re-reads all of it. When a tracker records the project's decisions, the record lives there, so the file needs only the result: what to do, what not to do. This skill applies that in two passes and opens one PR per pass per repo. It changes nothing without the user's word; `token-audit` measures and proposes, this skill applies.
 
 Report in one line per file; the PR body in full sentences.
 
 ## What loads, and what does not
 
-Scope `loaded` (the default) is what sessions pay for: the root `CLAUDE.md`, every rule under `.claude/rules` (scoped or not), nested `CLAUDE.md` files, and the project's entry files for Flow. Scope `all` adds the reference halves (the files a rule points at for its full text). Do the reference halves in their own PR: they load on demand, so their cost is lower and their diff larger. Installed third-party skills, changelogs, eval sets and routines are never in scope.
+Scope `loaded` (the default) is what sessions pay for: the root `CLAUDE.md`, every rule under `.claude/rules` (scoped or not), nested `CLAUDE.md` files, and the project's entry files for its tracker. Scope `all` adds the reference halves (the files a rule points at for its full text). Do the reference halves in their own PR: they load on demand, so their cost is lower and their diff larger. Installed third-party skills, changelogs, eval sets and routines are never in scope.
 
 ## Steps
 
@@ -28,7 +28,7 @@ Scope `loaded` (the default) is what sessions pay for: the root `CLAUDE.md`, eve
 
 | Keep | Because |
 | --- | --- |
-| Ids the agents write back: the Flow project id, the standing-decision id, the ids rules cite as `basis` | Operational, not provenance |
+| Ids the agents write back: the tracker's project id, the decision ids rules cite | Operational, not provenance |
 | Format examples that contain an id or a number (`Guard: deferred to <task>`) | A format, not a record |
 | Cutover dates and thresholds code or a query depends on | A reader acts on them |
 | Pointers between a rule and its reference half, and `paths` frontmatter | A CI check or the loader reads them |
@@ -41,4 +41,4 @@ Scope `loaded` (the default) is what sessions pay for: the root `CLAUDE.md`, eve
 - Do not condense the reference halves in the same PR as the loaded files.
 - Do not commit while subagents are still writing into the tree.
 - Do not set a percentage as the target of pass two.
-- Do not run this over a repo that is not a Flow project without asking where its decisions are recorded: with no record elsewhere, the history in the files is the record.
+- Do not run this over a repo whose decisions no tracker records without asking where its decisions are recorded: with no record elsewhere, the history in the files is the record.

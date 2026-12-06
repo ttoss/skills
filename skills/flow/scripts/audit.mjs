@@ -5,7 +5,7 @@ import { clientFromEnv, parseFlags } from './flow-api.mjs';
 import { readFlow, spend, spendOf, spendPair, windows } from './health.mjs';
 import { load as loadParams } from './params.mjs';
 
-// The weekly Audit's report lines that are arithmetic (token-audit's routine,
+// The weekly Audit's report lines that are arithmetic (references/audit.md,
 // step 4): spend by agent, the three costliest tasks (without the tick, which
 // takes every task it delegates), the runs that reached no
 // task or stayed open, then spend by what became of the runs' tasks and in
